@@ -29,7 +29,7 @@
   - `Updater.java`: เช็คและดาวน์โหลดเวอร์ชันใหม่จาก GitHub Releases แล้วเปิดหน้าติดตั้งของระบบ
   - `BootReceiver.java`: เปิดแอปเองหลังเปิดเครื่องและหลังอัปเดต
   - `ApkProvider.java`: ส่งไฟล์ APK ให้ตัวติดตั้งของระบบ
-- `app/src/main/assets/overlay.js`: เมนูผู้ดูแล **คัดลอกมาจาก py-kiosk-windows** ถ้าแก้ ให้แก้ทั้งสองที่
+- `app/src/main/assets/overlay.js`: เมนูผู้ดูแล ดัดแปลงจาก py-kiosk-windows (ต่างกันแค่ข้อความตอนอัปเดต) ถ้าแก้เมนู ให้แก้ทั้งสองที่
 - `app/src/main/assets/bridge.js`: สร้าง `window.pywebview.api` ให้ `overlay.js` เรียกฝั่ง Java ได้เหมือนบน Windows
 
 ## Build APK (Docker)

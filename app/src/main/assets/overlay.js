@@ -1,4 +1,4 @@
-// overlay.js — ฉีดเข้าทุกหน้าของ webapp (โดย kiosk.py ผ่าน evaluate_js)
+// overlay.js (ฉบับ Android) — ดัดแปลงจาก py-kiosk-windows/overlay.js (ข้อความอัปเดตเป็นแบบ Android)
 // - แตะด้านบนกลางจอ -> เมนู: ตั้งค่า / ยกเลิกเต็มจอ / ย่อโปรแกรม / กลับหน้าแรก / ปิดโปรแกรม
 // - Ctrl+Shift+Q -> เปิดเมนูเหมือนกัน
 // - กันซูม (ถ้าเปิด zoom_disabled)
@@ -175,7 +175,7 @@
       if (up.error) { info.textContent = up.error; return; }
       if (!up.has_update) { info.textContent = 'ใช้เวอร์ชันล่าสุดอยู่แล้ว (' + st.version + ')'; return; }
       info.textContent = 'มีเวอร์ชันใหม่ ' + up.latest + ' (ตอนนี้ ' + st.version + ')\n' +
-        'กดอัปเดตแล้ว Windows จะถามสิทธิ์ผู้ดูแล (UAC) ให้กด Yes — โปรแกรมจะปิดแล้วเปิดใหม่เองเมื่อติดตั้งเสร็จ';
+        'กดอัปเดตแล้วเครื่องจะถามยืนยันการติดตั้ง ให้กด "ติดตั้ง" — แอปจะเปิดใหม่เองเมื่อติดตั้งเสร็จ';
       info.style.whiteSpace = 'pre-line';
       row.appendChild(el('button', {
         'class': 'btn primary', text: 'อัปเดตเลย',
@@ -183,7 +183,7 @@
           info.textContent = 'กำลังดาวน์โหลด ' + up.latest + ' ...';
           row.textContent = '';
           a.apply_update().then(function (res) {
-            if (res && res.ok) { info.textContent = 'กำลังติดตั้ง... โปรแกรมจะเปิดใหม่เอง'; return; }
+            if (res && res.ok) { info.textContent = 'กด "ติดตั้ง" ในหน้าต่างที่ขึ้นมา — แอปจะเปิดใหม่เอง'; return; }
             info.textContent = (res && res.error) || 'อัปเดตไม่สำเร็จ';
             row.appendChild(el('button', { 'class': 'btn ghost', text: 'กลับ', onclick: showMenu }));
           });
